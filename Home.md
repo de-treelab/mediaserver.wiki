@@ -8,6 +8,8 @@ Use the following guides to help you through customization and more:
 
 - [Customization](./Customization.md)
 
+See [features](./Features.md) for a list of features of this Mediaserver. 
+
 If you are interested in writing your own plugins or translations, have a look at the following guide: 
 
 - [Development](./Development.md)

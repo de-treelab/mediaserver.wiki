@@ -39,7 +39,7 @@ services:
 
 ## From Source
 
-You can also build this software from source. You need [git](https://git-scm.com/install/), [PostgreSQL 18](https://www.postgresql.org/download/), [Redis](https://redis.io/docs/latest/operate/oss_and_stack/install/archive/install-redis/), [NodeJs](https://nodejs.org/en/download) (Version 20+), `npm` (ussually shipped with NodeJs) and [Nginx](https://nginx.org/en/docs/install.html) or [Nginx for Windows](https://nginx.org/en/docs/windows.html) installed on your System for this method: 
+You can also build this software from source. You need [git](https://git-scm.com/install/), [PostgreSQL 16+](https://www.postgresql.org/download/), [Redis](https://redis.io/docs/latest/operate/oss_and_stack/install/archive/install-redis/), [NodeJs](https://nodejs.org/en/download) (Version 20+), `npm` (ussually shipped with NodeJs) and [Nginx](https://nginx.org/en/docs/install.html) or [Nginx for Windows](https://nginx.org/en/docs/windows.html) installed on your System for this method: 
 
 Install PostgreSQL and Redis and follow the instructions to get them running (remember the user and passwords you created!). 
 
