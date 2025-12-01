@@ -19,29 +19,55 @@ You can use [this](./Minimal-Docker-Compose.md) minimal docker compose setup to 
 POSTGRES_DB=mediaserver
 POSTGRES_USER=<your-user>
 POSTGRES_PASSWORD=<your-password>
-
-REDIS_USERNAME=<your-user>
-REDIS_PASSWORD=<your-password>
 ```
+
+Instead of storing your secrets in plain in the environment file, you can also use docker secrets for improved security. Create a new secret with
+```sh
+printf "create-a-strong-password" | docker secret create postgres_password -
+```
+
+Now edit the docker-compose.yml to use that secret:
+```yml
+services:
+  server:
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+
+  postgres:
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+```
+
+Every environment variable used by the Mediaserver can also be read from a file by appending `_FILE` to the environment variable name. When both `MY_PARAMETER` and `MY_PARAMETER_FILE` are provided, the Mediaserver will use the value from `MY_PARAMETER`. 
 
 ### Important:
 For your document store paths to work correctly, you need to specify them in the `services.server.volumes` list:
 
 ```yml
 services:
-  # ...
   server: 
-    # ...
     volumes:
-      # ...
       - - /mnt/my-created-partition:/store-0
 ```
 
 ## From Source
 
-You can also build this software from source. You need [git](https://git-scm.com/install/), [PostgreSQL 16+](https://www.postgresql.org/download/), [Redis](https://redis.io/docs/latest/operate/oss_and_stack/install/archive/install-redis/), [NodeJs](https://nodejs.org/en/download) (Version 20+), `npm` (ussually shipped with NodeJs) and [Nginx](https://nginx.org/en/docs/install.html) or [Nginx for Windows](https://nginx.org/en/docs/windows.html) installed on your System for this method: 
+You can also build this software from source. You need to install the following dependencies:
 
-Install PostgreSQL and Redis and follow the instructions to get them running (remember the user and passwords you created!). 
+- [git](https://git-scm.com/install/)
+- [PostgreSQL 16+](https://www.postgresql.org/download/)
+- [Redis](https://redis.io/docs/latest/operate/oss_and_stack/install/archive/install-redis/)
+- [NodeJs](https://nodejs.org/en/download) (Version 20+)
+- `npm` (ussually shipped with NodeJs)
+- [Nginx](https://nginx.org/en/docs/install.html) or [Nginx for Windows](https://nginx.org/en/docs/windows.html)
+- [imagemagick](https://imagemagick.org/script/download.php)
+- [ghostscript](https://ghostscript.com/releases/gsdnld.html)
+
+Install PostgreSQL and Redis and follow the instructions to get them running (remember the user and password you created!). 
 
 Clone the Mediaserver repository and checkout the version you want to use:
 ```sh
@@ -67,8 +93,6 @@ POSTGRES_USER=<your-user>
 POSTGRES_PASSWORD=<your-password>
 
 REDIS_PORT=<your-postgres-port>
-REDIS_USERNAME=<your-user>
-REDIS_PASSWORD=<your-password>
 
 DOCUMENT_STORE_CONFIG_PATH=<path-to-your-document-config>
 ```

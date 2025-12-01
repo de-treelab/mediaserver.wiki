@@ -50,11 +50,8 @@ Now we need to add the translation to the frontend container (edit the `docker-c
 
 ```yml
 services:
-  # ...
   frontend:
-    # ...
     volumes:
-      # ...
       - ./fr.json:/var/www/html/translations/fr.json
 ```
 
@@ -98,22 +95,16 @@ Finally, we need to add the plugins to the containers:
 (Frontend)
 ```yml
 services:
-  # ...
   frontend:
-    # ...
     volumes:
-      # ...
       - ./csvPlugin.js:/var/www/html/plugins/csv.frontend.js
 ```
 
 (Backend)
 ```yml
 services:
-  # ...
   server:
-    # ...
     volumes:
-      # ...
       - ./csv.backend.js:/usr/src/app/dist/plugins/csv.backend.cjs
 ```
 ### Important
@@ -138,11 +129,8 @@ Now you need to change the `docker-compose.yml` to overwrite the default `manife
 
 ```yml
 services:
-  # ...
   frontend:
-    # ...
     volumes:
-      # ...
       - ./manifest.frontend.json:/var/www/html/manifest.json
 ```
 
@@ -166,11 +154,8 @@ Now you need to change the `docker-compose.yml` to overwrite the default `manife
 
 ```yml
 services:
-  # ...
   frontend:
-    # ...
     volumes:
-      # ...
       - ./manifest.backend.json:/usr/src/app/manifest.json
 ```
 
